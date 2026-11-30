@@ -3,6 +3,7 @@ import {motion} from 'motion/react';
 import {Link} from 'react-router-dom';
 import {CTASection} from '../components/CTASection';
 import {useLanguage} from '../context/LanguageContext';
+import {PORTFOLIO_DATA} from '../data/portfolioData';
 
 export function AboutPage({onOpenQuoteModal}: {onOpenQuoteModal: () => void}) {
   const {t} = useLanguage();
@@ -142,30 +143,43 @@ export function AboutPage({onOpenQuoteModal}: {onOpenQuoteModal: () => void}) {
               </div>
             </motion.div>
 
-            {/* Right Stats Grid */}
+            {/* Right Column: Poster Image + Stats Grid */}
             <motion.div
               initial={{opacity: 0, y: 16}}
               animate={{opacity: 1, y: 0}}
               transition={{duration: 0.4, delay: 0.08}}
-              className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4"
+              className="lg:col-span-5 flex flex-col gap-6"
             >
-              {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="p-6 rounded-3xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl shadow-lg flex flex-col justify-between min-h-[170px]"
-                >
-                  <div className="w-11 h-11 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center justify-center">
-                    {stat.icon}
-                  </div>
-                  <div className="mt-4">
-                    <p className="text-3xl font-black text-white font-mono tabular-nums">
-                      {stat.value}
-                    </p>
-                    <p className="text-sm font-bold text-slate-200 mt-1">{stat.label}</p>
-                    <p className="text-xs text-slate-400 mt-0.5">{stat.sublabel}</p>
-                  </div>
+              {/* Poster Image Card */}
+              <div className="relative rounded-3xl overflow-hidden p-2 bg-gradient-to-tr from-amber-500/30 via-blue-500/20 to-purple-500/30 border border-amber-500/40 shadow-2xl shadow-amber-500/10">
+                <div className="rounded-2xl overflow-hidden bg-[#0A0E17] relative aspect-square group">
+                  <img
+                    src={PORTFOLIO_DATA.personal.posterImage}
+                    alt="Rizwan Ahmad - Web Designer & Developer"
+                    className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-500"
+                  />
                 </div>
-              ))}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {stats.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="p-6 rounded-3xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl shadow-lg flex flex-col justify-between min-h-[160px]"
+                  >
+                    <div className="w-11 h-11 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center justify-center">
+                      {stat.icon}
+                    </div>
+                    <div className="mt-4">
+                      <p className="text-3xl font-black text-white font-mono tabular-nums">
+                        {stat.value}
+                      </p>
+                      <p className="text-sm font-bold text-slate-200 mt-1">{stat.label}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{stat.sublabel}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </motion.div>
           </div>
         </div>

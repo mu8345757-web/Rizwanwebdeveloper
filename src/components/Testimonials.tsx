@@ -276,80 +276,175 @@ export function Testimonials() {
           </button>
         </div>
 
-        {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((item, idx) => {
-            const countryCode = getCountryCode(item.country, item.flag);
-            return (
-              <motion.article
-                key={item.id}
-                initial={{opacity: 0, y: 14}}
-                whileInView={{opacity: 1, y: 0}}
-                viewport={{once: true, margin: '-30px'}}
-                transition={{duration: 0.28, delay: Math.min(idx * 0.04, 0.24)}}
-                className="flex flex-col justify-between p-6 rounded-2xl bg-[#0D1321]/95 border border-slate-800/80 hover:border-blue-500/40 shadow-xl shadow-black/40 transition-colors"
-              >
-                <div>
-                  {/* Quote Icon Box + Country Badge */}
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
-                      <Quote className="w-4 h-4 fill-blue-400/20" />
+        {/* Testimonials Marquee Animation Rows */}
+        <div className="space-y-6 overflow-hidden relative py-4 mask-gradient">
+          {/* Gradient Edge Masks for Smooth Marquee Fade */}
+          <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#060911] to-transparent z-20 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#060911] to-transparent z-20 pointer-events-none" />
+
+          {/* Row 1: Sliding Left */}
+          <div className="flex overflow-hidden">
+            <motion.div
+              animate={{x: ['0%', '-50%']}}
+              transition={{ease: 'linear', duration: 38, repeat: Infinity}}
+              className="flex gap-6 shrink-0 pr-6"
+            >
+              {[...filtered, ...filtered].map((item, idx) => {
+                const countryCode = getCountryCode(item.country, item.flag);
+                return (
+                  <div
+                    key={`${item.id}-r1-${idx}`}
+                    className="w-[360px] sm:w-[400px] flex flex-col justify-between p-6 rounded-2xl bg-[#0D1321]/95 text-white border border-slate-800/80 hover:border-blue-500/40 shadow-xl shadow-black/40 shrink-0"
+                  >
+                    <div>
+                      {/* Top Row: Author/Avatar & Google G Badge */}
+                      <div className="flex items-start justify-between gap-3 mb-4">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-12 h-12 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-blue-300 font-bold text-sm shrink-0 overflow-hidden shadow-inner">
+                            {item.avatar ? (
+                              <img
+                                src={item.avatar}
+                                alt={item.clientName}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <span>{item.clientName.charAt(0).toUpperCase()}</span>
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <p className="text-sm font-bold text-white truncate">{item.clientName}</p>
+                              <BadgeCheck
+                                className="w-3.5 h-3.5 text-blue-400 shrink-0"
+                                aria-label="Verified client"
+                              />
+                            </div>
+                            <p className="text-[11px] text-slate-400 truncate">
+                              {item.clientRole} • {item.clientCompany}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Google G Logo Badge */}
+                        <div className="w-8 h-8 rounded-full bg-white/10 border border-slate-700 shadow-sm flex items-center justify-center shrink-0 font-black text-sm tracking-tighter" title="Verified Google Review">
+                          <span className="text-[#4285F4]">G</span>
+                        </div>
+                      </div>
+
+                      {/* 5 Stars + Country Tag */}
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <div className="flex items-center gap-1">
+                          {Array.from({length: item.rating}).map((_, starIdx) => (
+                            <Star
+                              key={starIdx}
+                              className="w-4 h-4 text-amber-400 fill-amber-400"
+                              aria-hidden="true"
+                            />
+                          ))}
+                        </div>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
+                          <span>{countryCode}</span>
+                        </span>
+                      </div>
+
+                      {/* Quote */}
+                      <p className="text-[13.5px] text-slate-300 leading-relaxed line-clamp-3">
+                        &ldquo;{item.quote}&rdquo;
+                      </p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#090D16] border border-slate-800 text-slate-300">
-                      <span className="text-[10px] font-bold text-slate-400">{countryCode}</span>
-                      <span>{item.country}</span>
-                    </span>
-                  </div>
 
-                  {/* 5 Stars */}
-                  <div className="flex items-center gap-1 mb-4">
-                    {Array.from({length: item.rating}).map((_, starIdx) => (
-                      <Star
-                        key={starIdx}
-                        className="w-3.5 h-3.5 text-amber-400 fill-amber-400"
-                        aria-hidden="true"
-                      />
-                    ))}
-                  </div>
-
-                  {/* Quote */}
-                  <p className="text-[13.5px] text-slate-300 leading-relaxed italic">
-                    &ldquo;{item.quote}&rdquo;
-                  </p>
-                </div>
-
-                {/* Author Footer */}
-                <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center gap-3 min-w-0">
-                  <div className="w-11 h-11 rounded-full bg-[#0A101D] border border-blue-500/40 flex items-center justify-center text-blue-300 font-bold text-sm shrink-0 overflow-hidden">
-                    {item.avatar ? (
-                      <img
-                        src={item.avatar}
-                        alt={item.clientName}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <span>{item.clientName.charAt(0).toUpperCase()}</span>
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <p className="text-sm font-bold text-white truncate">{item.clientName}</p>
-                      <BadgeCheck
-                        className="w-3.5 h-3.5 text-blue-400 shrink-0"
-                        aria-label="Verified client"
-                      />
+                    {/* Footer Project Type */}
+                    <div className="mt-5 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400 font-medium">
+                      <span className="text-blue-400 font-semibold truncate">{item.projectType}</span>
+                      <span className="text-slate-500">{item.country}</span>
                     </div>
-                    <p className="text-[11px] text-slate-400 truncate">
-                      {item.clientRole} • {item.clientCompany}
-                    </p>
-                    <p className="text-[11px] font-semibold text-blue-400 truncate mt-0.5">
-                      {item.projectType}
-                    </p>
                   </div>
-                </div>
-              </motion.article>
-            );
-          })}
+                );
+              })}
+            </motion.div>
+          </div>
+
+          {/* Row 2: Sliding Right */}
+          <div className="flex overflow-hidden">
+            <motion.div
+              animate={{x: ['-50%', '0%']}}
+              transition={{ease: 'linear', duration: 42, repeat: Infinity}}
+              className="flex gap-6 shrink-0 pr-6"
+            >
+              {[...filtered.slice().reverse(), ...filtered.slice().reverse()].map((item, idx) => {
+                const countryCode = getCountryCode(item.country, item.flag);
+                return (
+                  <div
+                    key={`${item.id}-r2-${idx}`}
+                    className="w-[360px] sm:w-[400px] flex flex-col justify-between p-6 rounded-2xl bg-[#0D1321]/95 text-white border border-slate-800/80 hover:border-blue-500/40 shadow-xl shadow-black/40 shrink-0"
+                  >
+                    <div>
+                      {/* Top Row: Author/Avatar & Google G Badge */}
+                      <div className="flex items-start justify-between gap-3 mb-4">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-12 h-12 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-blue-300 font-bold text-sm shrink-0 overflow-hidden shadow-inner">
+                            {item.avatar ? (
+                              <img
+                                src={item.avatar}
+                                alt={item.clientName}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <span>{item.clientName.charAt(0).toUpperCase()}</span>
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <p className="text-sm font-bold text-white truncate">{item.clientName}</p>
+                              <BadgeCheck
+                                className="w-3.5 h-3.5 text-blue-400 shrink-0"
+                                aria-label="Verified client"
+                              />
+                            </div>
+                            <p className="text-[11px] text-slate-400 truncate">
+                              {item.clientRole} • {item.clientCompany}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Google G Logo Badge */}
+                        <div className="w-8 h-8 rounded-full bg-white/10 border border-slate-700 shadow-sm flex items-center justify-center shrink-0 font-black text-sm tracking-tighter" title="Verified Google Review">
+                          <span className="text-[#4285F4]">G</span>
+                        </div>
+                      </div>
+
+                      {/* 5 Stars + Country Tag */}
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <div className="flex items-center gap-1">
+                          {Array.from({length: item.rating}).map((_, starIdx) => (
+                            <Star
+                              key={starIdx}
+                              className="w-4 h-4 text-amber-400 fill-amber-400"
+                              aria-hidden="true"
+                            />
+                          ))}
+                        </div>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
+                          <span>{countryCode}</span>
+                        </span>
+                      </div>
+
+                      {/* Quote */}
+                      <p className="text-[13.5px] text-slate-300 leading-relaxed line-clamp-3">
+                        &ldquo;{item.quote}&rdquo;
+                      </p>
+                    </div>
+
+                    {/* Footer Project Type */}
+                    <div className="mt-5 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400 font-medium">
+                      <span className="text-blue-400 font-semibold truncate">{item.projectType}</span>
+                      <span className="text-slate-500">{item.country}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </motion.div>
+          </div>
         </div>
       </div>
 
