@@ -482,6 +482,29 @@ export const PORTFOLIO_DATA = {
   },
   projects: [
     {
+      id: 'proj-fitbase',
+      name: 'Fit Base Fitness Center — Elite Gym & Fitness Training Web Platform',
+      category: 'Business',
+      tagline: 'Build Your Strongest Self — Faisalabad’s Premium Fitness Destination',
+      description:
+        'A high-performance fitness center and gym web platform engineered for Fit Base Fitness Center featuring training programs, expert trainers, pricing tiers, and direct trial booking.',
+      image: '/assets/aistudio/image_dca955a5.png',
+      technologies: ['React', 'Tailwind CSS', 'Fitness Portal', 'WhatsApp Booking', 'Vercel Deployment'],
+      features: [
+        'Elite strength training, bodybuilding, cardio and crossfit program showcases',
+        'Professional trainers directory and membership pricing plans',
+        'Book Free Trial & Join Now CTA flows with direct WhatsApp dispatch',
+        'Dark athletic aesthetic with cyan accents and full mobile responsiveness',
+      ],
+      liveUrl: 'https://fit-base-fitness.vercel.app/',
+      githubUrl: '',
+      clientName: 'Fit Base Fitness Center',
+      completionTime: '1 Week',
+      overview:
+        'Designed and engineered a premium gym and fitness center web platform for Fit Base Fitness Center featuring workout programs, membership pricing, and online trial booking.',
+      featured: true,
+    },
+    {
       id: 'proj-kararmatab',
       name: 'Karar Matab — Traditional Herbal & Wellness E-Commerce',
       category: 'E-Commerce',
