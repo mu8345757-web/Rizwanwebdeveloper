@@ -157,6 +157,28 @@ export const PORTFOLIO_DATA = {
   ],
   skills: [
     {
+      name: 'Professional Web Design',
+      iconName: 'Layout',
+      category: 'Design & Creative',
+      level: 98,
+      experience: 'UI/UX & Modern Aesthetics',
+      description:
+        'Designing visually stunning, user-centric web interfaces with obsessive attention to typography, color theory, visual hierarchy, and glassmorphism.',
+      subSkills: ['UI/UX Design', 'Visual Hierarchy', 'Typography & Spacing', 'Glassmorphic UI', 'Wireframing'],
+      highlight: true,
+    },
+    {
+      name: 'Professional Web Development',
+      iconName: 'Code',
+      category: 'Frontend & Code',
+      level: 99,
+      experience: 'Full-Stack Architecture & Performance',
+      description:
+        'Building lightning-fast, high-performance web applications, responsive single-page apps, and robust backend integrations with clean TypeScript code.',
+      subSkills: ['Full-Stack Architecture', 'React & TypeScript', 'Performance Optimization', 'REST APIs', 'Clean Code'],
+      highlight: true,
+    },
+    {
       name: 'HTML5',
       iconName: 'FileCode',
       category: 'Frontend & Code',
@@ -242,6 +264,17 @@ export const PORTFOLIO_DATA = {
       description:
         'Rapidly prototyping system instructions, structured JSON outputs, and real-time Gemini-powered web workflows.',
       subSkills: ['Gemini Models', 'System Instructions', 'Structured Outputs', 'Voice & Vision', 'Rapid Prototyping'],
+      highlight: true,
+    },
+    {
+      name: 'Claude AI (Anthropic)',
+      iconName: 'Cpu',
+      category: 'Tools & AI',
+      level: 94,
+      experience: 'Advanced Prompting & API Integration',
+      description:
+        'Building intelligent web solutions and advanced text generation workflows leveraging Anthropic Claude API and expert prompt engineering.',
+      subSkills: ['Claude API Integration', 'Advanced Prompt Engineering', 'Content Generation', 'Structured Outputs', 'AI Coding Assistants'],
       highlight: true,
     },
     {
