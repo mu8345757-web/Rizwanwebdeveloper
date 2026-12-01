@@ -482,6 +482,29 @@ export const PORTFOLIO_DATA = {
   },
   projects: [
     {
+      id: 'proj-kararmatab',
+      name: 'Karar Matab — Traditional Herbal & Wellness E-Commerce',
+      category: 'E-Commerce',
+      tagline: 'Vitality Restored At Your Door — Natural Herbal Remedies & Organic Tonics',
+      description:
+        'An authentic herbal and wellness e-commerce web platform engineered for Karar Matab featuring herbal formulations, Sidr wild honey, Shahi Majoon, and WhatsApp order integration.',
+      image: '/assets/aistudio/image_316fed5b.png',
+      technologies: ['React', 'Tailwind CSS', 'E-Commerce', 'WhatsApp Ordering', 'Vercel Deployment'],
+      features: [
+        'Herbal formulations, Sidr wild honey, Shahi Majoon & Unani tonics catalog',
+        'Health category browsing: Pain & Gut Care, Joint Relief, Men’s Vitality & Herbal Oils',
+        'Free COD delivery & instant Order on WhatsApp direct integration',
+        'Deep emerald green natural wellness aesthetic with full mobile responsiveness',
+      ],
+      liveUrl: 'https://karar-m-atab.vercel.app/#/',
+      githubUrl: '',
+      clientName: 'Karar Matab Herbal Store',
+      completionTime: '1 Week',
+      overview:
+        'Designed and engineered a traditional herbal and wellness e-commerce web platform for Karar Matab with deep emerald branding, product catalogs, and WhatsApp order routing.',
+      featured: true,
+    },
+    {
       id: 'proj-offnex',
       name: 'Offnex AI — Online and Offline AI Assistant',
       category: 'Web App',
