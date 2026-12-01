@@ -88,8 +88,8 @@ export const PORTFOLIO_DATA = {
       'Crafting pixel-perfect, high-converting websites and intelligent AI web applications.',
     aboutDetailed:
       "I'm a creative web designer, developer, and AI specialist passionate about building modern websites and intelligent web applications for businesses and personal brands. I focus on clean UI, responsive layouts, smooth user experiences, and high-impact digital products.",
-    avatar: '/public/assets/aistudio/image_3f3bfc86.png',
-    posterImage: '/public/assets/aistudio/image_5550878a.png',
+    avatar: '/assets/aistudio/image_3f3bfc86.png',
+    posterImage: '/assets/aistudio/image_5550878a.png',
     location: 'Faisalabad, Pakistan (Available Worldwide)',
     availabilityStatus: 'Available for new projects',
     experienceYears: '2+ Years Experience',
