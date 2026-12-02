@@ -451,7 +451,25 @@ async function startServer() {
 
   if (!isProduction) {
     const vite = await createViteServer({
-      server: {middlewareMode: true},
+      server: {
+        middlewareMode: true,
+        hmr: false,
+        ws: false,
+        watch: null,
+      },
+      plugins: [
+        {
+          name: 'disable-vite-client-ws-when-hmr-off',
+          transform(code, id) {
+            if (id.includes('vite/dist/client/client.mjs')) {
+              return code.replace(
+                /const transport = normalizeModuleRunnerTransport\(\(\(\) => \{[\s\S]*?\}\)\(\)\);(?=\s*let willUnload)/,
+                'const transport = normalizeModuleRunnerTransport({ connect() {}, disconnect() {}, send() {} });',
+              );
+            }
+          },
+        },
+      ],
       appType: 'spa',
     });
     app.use(vite.middlewares);
