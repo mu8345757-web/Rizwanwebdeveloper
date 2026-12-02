@@ -2,6 +2,7 @@ import {ArrowUp, Github, Instagram, Linkedin, Mail, MapPin, Phone} from 'lucide-
 import {Link} from 'react-router-dom';
 import {useLanguage} from '../context/LanguageContext';
 import {PORTFOLIO_DATA} from '../data/portfolioData';
+import {PWAInstallButton} from './PWAInstallButton';
 
 export function Footer() {
   const {t} = useLanguage();
@@ -51,9 +52,12 @@ export function Footer() {
               &ldquo;{t.footer.tagline}&rdquo;
             </p>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Available for Freelance &amp; Contract Work</span>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-300">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span>Available for Freelance &amp; Contract Work</span>
+              </div>
+              <PWAInstallButton variant="footer" />
             </div>
           </div>
 

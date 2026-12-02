@@ -5,6 +5,7 @@ import {Link, useLocation} from 'react-router-dom';
 import {useLanguage} from '../context/LanguageContext';
 import {PORTFOLIO_DATA} from '../data/portfolioData';
 import {SUPPORTED_LANGUAGES} from '../data/translations';
+import {PWAInstallButton} from './PWAInstallButton';
 
 function LanguageSwitcher({mobile = false}: {mobile?: boolean}) {
   const {language, languageMeta, isRTL, t, setLanguage} = useLanguage();
@@ -257,6 +258,8 @@ export function Navbar({onOpenQuoteModal}: {onOpenQuoteModal: () => void}) {
                 <LanguageSwitcher />
               </div>
 
+              <PWAInstallButton variant="navbar" />
+
               <a
                 href={PORTFOLIO_DATA.contact.socials.whatsapp}
                 target="_blank"
@@ -352,6 +355,10 @@ export function Navbar({onOpenQuoteModal}: {onOpenQuoteModal: () => void}) {
                   >
                     {t.common.getQuote}
                   </button>
+                </div>
+
+                <div className="pt-1">
+                  <PWAInstallButton variant="mobile" />
                 </div>
               </div>
             </motion.div>
