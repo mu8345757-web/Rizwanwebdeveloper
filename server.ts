@@ -450,6 +450,33 @@ async function startServer() {
   });
 
   if (!isProduction) {
+    // Serve a safe, dependency-free dev Service Worker so any existing browser SW
+    // registration immediately clears stale Workbox caches and never intercepts
+    // preview iframe navigation with cached/broken responses.
+    app.get('/dev-sw.js', (_req: Request, res: Response) => {
+      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      res.setHeader('Service-Worker-Allowed', '/');
+      res.send(`
+self.addEventListener('install', () => {
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('fetch', () => {
+  // Passthrough to network during Vite dev preview.
+});
+`.trimStart());
+    });
+
     const vite = await createViteServer({
       server: {
         middlewareMode: true,

@@ -177,7 +177,9 @@ export function PWAInstallButton({variant = 'navbar', onAfterClick}: PWAInstallB
   return (
     <>
       {buttonNode}
-      {typeof document !== 'undefined' ? createPortal(modalContent, document.body) : null}
+      {typeof document !== 'undefined' && document.body
+        ? createPortal(modalContent, document.body)
+        : null}
     </>
   );
 }
