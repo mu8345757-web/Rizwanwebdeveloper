@@ -61,14 +61,30 @@ function getValidatedFormspreeUrl(raw: string | undefined): string | null {
   }
 }
 
+function isValidResendKey(key: string): boolean {
+  return /^re_[A-Za-z0-9_]{16,}$/.test(key);
+}
+
+function getSafeFromEmail(rawFrom: string | undefined): string {
+  const fallbackFrom = 'Portfolio Contact <onboarding@resend.dev>';
+  if (!rawFrom || !rawFrom.trim()) return fallbackFrom;
+  const trimmed = rawFrom.trim();
+  const emailMatch = trimmed.match(/<([^>]+)>/) || [null, trimmed];
+  const addr = (emailMatch[1] || '').trim().toLowerCase();
+  if (!isValidEmail(addr)) return fallbackFrom;
+  const freeDomains = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'live.com', 'icloud.com'];
+  const domain = addr.split('@')[1] || '';
+  if (freeDomains.includes(domain)) return fallbackFrom;
+  return trimmed;
+}
+
 function getEmailDeliveryConfig() {
   const resendApiKey = process.env.RESEND_API_KEY?.trim() || '';
   const contactToEmail = process.env.CONTACT_TO_EMAIL?.trim() || '';
-  const contactFromEmail =
-    process.env.CONTACT_FROM_EMAIL?.trim() || 'Portfolio Contact <onboarding@resend.dev>';
+  const contactFromEmail = getSafeFromEmail(process.env.CONTACT_FROM_EMAIL);
   const formspreeUrl = getValidatedFormspreeUrl(process.env.FORMSPREE_ENDPOINT);
 
-  if (resendApiKey && contactToEmail && isValidEmail(contactToEmail)) {
+  if (isValidResendKey(resendApiKey) && contactToEmail && isValidEmail(contactToEmail)) {
     return {
       configured: true,
       provider: 'resend' as const,
@@ -108,18 +124,24 @@ function readJsonArrayFile<T>(filename: string): T[] {
   }
 }
 
-function appendJsonArrayFile<T>(filename: string, item: T) {
-  const dataDir = path.resolve(process.cwd(), 'data');
-  const filePath = path.resolve(dataDir, filename);
-  if (!filePath.startsWith(dataDir + path.sep)) {
-    throw new Error('Invalid storage path');
+function appendJsonArrayFile<T>(filename: string, item: T): boolean {
+  try {
+    const dataDir = path.resolve(process.cwd(), 'data');
+    const filePath = path.resolve(dataDir, filename);
+    if (!filePath.startsWith(dataDir + path.sep)) {
+      return false;
+    }
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, {recursive: true});
+    }
+    const existing = readJsonArrayFile<T>(filename);
+    existing.push(item);
+    fs.writeFileSync(filePath, JSON.stringify(existing, null, 2), 'utf-8');
+    return true;
+  } catch (err) {
+    console.warn('Could not persist JSON file:', filename, err);
+    return false;
   }
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, {recursive: true});
-  }
-  const existing = readJsonArrayFile<T>(filename);
-  existing.push(item);
-  fs.writeFileSync(filePath, JSON.stringify(existing, null, 2), 'utf-8');
 }
 
 interface StoredTestimonial {
@@ -240,43 +262,31 @@ async function startServer() {
           }),
         });
 
-        if (!resendResponse.ok) {
-          res.status(502).json({
-            ok: false,
-            delivered: false,
-            error: 'Email delivery failed. Please verify your Resend API settings.',
+        if (resendResponse.ok) {
+          appendJsonArrayFile('contact-submissions.json', {
+            id: submissionId,
+            name,
+            email,
+            phone,
+            topic,
+            message,
+            createdAt,
+            deliveryStatus: 'delivered_resend',
+          });
+
+          res.json({
+            ok: true,
+            saved: true,
+            delivered: true,
+            provider: 'resend',
+            message:
+              'Thank you for reaching out. Your message has been delivered and I will reply via email or WhatsApp within 24 hours.',
           });
           return;
         }
-
-        appendJsonArrayFile('contact-submissions.json', {
-          id: submissionId,
-          name,
-          email,
-          phone,
-          topic,
-          message,
-          createdAt,
-          deliveryStatus: 'delivered_resend',
-        });
-
-        res.json({
-          ok: true,
-          saved: true,
-          delivered: true,
-          provider: 'resend',
-          message:
-            'Thank you for reaching out. Your message has been delivered and I will reply via email or WhatsApp within 24 hours.',
-        });
-        return;
+        console.warn('Resend rejected request with status:', resendResponse.status);
       } catch (err) {
-        console.error('Resend error:', err);
-        res.status(502).json({
-          ok: false,
-          delivered: false,
-          error: 'Network error while dispatching email. Please try WhatsApp or direct email.',
-        });
-        return;
+        console.warn('Resend error, falling back to local storage:', err);
       }
     }
 
@@ -298,43 +308,31 @@ async function startServer() {
           }),
         });
 
-        if (!formspreeResponse.ok) {
-          res.status(502).json({
-            ok: false,
-            delivered: false,
-            error: 'Formspree rejected the submission. Please check FORMSPREE_ENDPOINT.',
+        if (formspreeResponse.ok) {
+          appendJsonArrayFile('contact-submissions.json', {
+            id: submissionId,
+            name,
+            email,
+            phone,
+            topic,
+            message,
+            createdAt,
+            deliveryStatus: 'delivered_formspree',
+          });
+
+          res.json({
+            ok: true,
+            saved: true,
+            delivered: true,
+            provider: 'formspree',
+            message:
+              'Thank you for reaching out. Your message has been delivered and I will reply via email or WhatsApp within 24 hours.',
           });
           return;
         }
-
-        appendJsonArrayFile('contact-submissions.json', {
-          id: submissionId,
-          name,
-          email,
-          phone,
-          topic,
-          message,
-          createdAt,
-          deliveryStatus: 'delivered_formspree',
-        });
-
-        res.json({
-          ok: true,
-          saved: true,
-          delivered: true,
-          provider: 'formspree',
-          message:
-            'Thank you for reaching out. Your message has been delivered and I will reply via email or WhatsApp within 24 hours.',
-        });
-        return;
+        console.warn('Formspree rejected request with status:', formspreeResponse.status);
       } catch (err) {
-        console.error('Formspree error:', err);
-        res.status(502).json({
-          ok: false,
-          delivered: false,
-          error: 'Network error while submitting form.',
-        });
-        return;
+        console.warn('Formspree error, falling back to local storage:', err);
       }
     }
 

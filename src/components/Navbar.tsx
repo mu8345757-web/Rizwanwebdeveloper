@@ -82,14 +82,6 @@ function LanguageSwitcher({mobile = false}: {mobile?: boolean}) {
           <Globe className="w-3.5 h-3.5" />
         </span>
         <span className="text-xs font-semibold shrink-0">{languageMeta.flag}</span>
-        <span className="hidden 2xl:inline font-semibold text-xs tracking-wide whitespace-nowrap">
-          {languageMeta.nativeName}
-        </span>
-        {isRTL && (
-          <span className="hidden 2xl:inline text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
-            RTL
-          </span>
-        )}
         <ChevronDown
           className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
             open ? 'rotate-180 text-blue-400' : ''
@@ -264,18 +256,17 @@ export function Navbar({onOpenQuoteModal}: {onOpenQuoteModal: () => void}) {
                 href={PORTFOLIO_DATA.contact.socials.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden md:inline-flex p-2.5 2xl:px-3.5 rounded-full bg-slate-900/80 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/40 text-emerald-400 transition-all duration-200 text-xs items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-full bg-slate-900/80 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/40 text-emerald-400 transition-all duration-200 shrink-0"
                 title={t.common.whatsappMe}
                 aria-label="Chat on WhatsApp"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
-                <span className="font-medium hidden 2xl:inline">WhatsApp</span>
               </a>
 
               <button
                 type="button"
                 onClick={onOpenQuoteModal}
-                className="hidden md:inline-flex items-center justify-center px-3.5 xl:px-4 py-2 text-xs xl:text-[13px] font-semibold rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-600/25 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                className="hidden md:inline-flex items-center justify-center px-4 py-2 text-xs xl:text-[13px] font-semibold rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-600/25 transition-all whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {t.common.letsTalk}
               </button>

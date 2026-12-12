@@ -122,15 +122,26 @@ export function ContactPage() {
         }),
       });
 
-      const data = (await response.json()) as {
+      const rawText = await response.text();
+      let data: {
         ok?: boolean;
         delivered?: boolean;
         message?: string;
         error?: string;
-      };
+      } = {};
+      if (rawText) {
+        try {
+          data = JSON.parse(rawText) as typeof data;
+        } catch {
+          data = {};
+        }
+      }
 
       if (!response.ok || !data.ok) {
-        setErrorMsg(data.error || 'Please check your details and try again.');
+        setErrorMsg(
+          data.error ||
+            'Could not reach the messaging service right now. Please send directly via WhatsApp or Email below.',
+        );
         setIsSending(false);
         return;
       }
@@ -149,7 +160,7 @@ export function ContactPage() {
       setIsSending(false);
       setIsSubmitted(true);
     } catch {
-      setErrorMsg('Network error contacting the server. Please try WhatsApp or direct email.');
+      setErrorMsg('Network error contacting the server. Please use WhatsApp or Email below.');
       setIsSending(false);
     }
   };
@@ -484,10 +495,30 @@ export function ContactPage() {
                     {errorMsg && (
                       <div
                         role="alert"
-                        className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs text-rose-200 flex items-center gap-2.5"
+                        className="p-4 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs text-rose-200 space-y-3"
                       >
-                        <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
-                        <span>{errorMsg}</span>
+                        <div className="flex items-center gap-2.5">
+                          <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                          <span>{errorMsg}</span>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          <a
+                            href={buildWhatsAppLink({name, email, phone, projectType, message})}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px] transition-colors"
+                          >
+                            <MessageCircle className="w-3.5 h-3.5" />
+                            <span>Send via WhatsApp</span>
+                          </a>
+                          <a
+                            href={buildMailtoLink({name, email, phone, projectType, message})}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] transition-colors"
+                          >
+                            <Mail className="w-3.5 h-3.5" />
+                            <span>Send via Email</span>
+                          </a>
+                        </div>
                       </div>
                     )}
 
