@@ -106,8 +106,8 @@ export const PORTFOLIO_DATA = {
       whatsapp:
         'https://wa.me/923081509520?text=Hi%20Rizwan%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project!',
       email: 'mailto:ra2826572@gmail.com',
-      linkedin: 'https://linkedin.com/in/rizwan-ahmad',
-      instagram: 'https://instagram.com/rizwan.dev',
+      linkedin: 'https://www.linkedin.com/in/rizwan-ahmad-358079456/',
+      instagram: 'https://www.instagram.com/rizwanwebdeveloper5911/',
       github: 'https://github.com/rizwanahmad',
     },
   },
