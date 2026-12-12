@@ -36,7 +36,7 @@ export function PWAInstallButton({variant = 'navbar', onAfterClick}: PWAInstallB
         onClick={handleInstallClick}
         title="Install on Windows PC, Mac & Mobile"
         aria-label="Install Portfolio App"
-        className="hidden md:inline-flex items-center gap-1.5 p-2.5 xl:px-3.5 rounded-full bg-slate-900/80 hover:bg-blue-950/60 border border-slate-800 hover:border-blue-500/40 text-blue-300 hover:text-white transition-all duration-200 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+        className="hidden md:inline-flex items-center gap-1.5 p-2.5 xl:px-3 xl:py-2 rounded-full bg-slate-900/80 hover:bg-blue-950/60 border border-slate-800 hover:border-blue-500/40 text-blue-300 hover:text-white transition-all duration-200 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
       >
         <Download className="w-3.5 h-3.5 shrink-0" />
         <span className="hidden xl:inline">Install App</span>

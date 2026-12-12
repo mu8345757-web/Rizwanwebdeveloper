@@ -76,17 +76,17 @@ function LanguageSwitcher({mobile = false}: {mobile?: boolean}) {
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={`${t.language.switcherLabel}: ${languageMeta.nativeName}`}
-        className="group flex items-center gap-2 px-3 py-2 rounded-full bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-slate-700 text-slate-200 hover:text-white text-xs font-medium transition-all duration-200 backdrop-blur-md"
+        className="group flex items-center gap-1.5 px-2.5 py-2 rounded-full bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-slate-700 text-slate-200 hover:text-white text-xs font-medium transition-all duration-200 backdrop-blur-md"
       >
         <span className="w-5 h-5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
           <Globe className="w-3.5 h-3.5" />
         </span>
-        <span className="text-sm shrink-0">{languageMeta.flag}</span>
-        <span className="hidden xl:inline font-semibold text-xs tracking-wide whitespace-nowrap">
+        <span className="text-xs font-semibold shrink-0">{languageMeta.flag}</span>
+        <span className="hidden 2xl:inline font-semibold text-xs tracking-wide whitespace-nowrap">
           {languageMeta.nativeName}
         </span>
         {isRTL && (
-          <span className="hidden xl:inline text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
+          <span className="hidden 2xl:inline text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
             RTL
           </span>
         )}
@@ -202,22 +202,22 @@ export function Navbar({onOpenQuoteModal}: {onOpenQuoteModal: () => void}) {
             : 'py-4 bg-[#080B11]/50 backdrop-blur-md border-b border-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-2 xl:gap-3">
             {/* Brand Emblem */}
-            <Link to="/" className="flex items-center gap-3 group shrink-0">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-500 p-[1.5px] shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all duration-300">
+            <Link to="/" className="flex items-center gap-2.5 group shrink-0">
+              <div className="w-9 h-9 xl:w-10 xl:h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-500 p-[1.5px] shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all duration-300">
                 <div className="w-full h-full bg-[#090D16] rounded-[10px] flex items-center justify-center">
-                  <span className="font-extrabold text-lg text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-200 to-amber-300">
+                  <span className="font-extrabold text-base xl:text-lg text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-200 to-amber-300">
                     R
                   </span>
                 </div>
               </div>
               <div className="flex flex-col">
-                <span className="font-black text-base sm:text-lg tracking-wider text-slate-100 uppercase group-hover:text-blue-400 transition-colors whitespace-nowrap">
+                <span className="font-black text-sm sm:text-base tracking-wider text-slate-100 uppercase group-hover:text-blue-400 transition-colors whitespace-nowrap">
                   {PORTFOLIO_DATA.personal.name}
                 </span>
-                <span className="text-[10px] tracking-widest text-slate-400 font-medium uppercase -mt-0.5 whitespace-nowrap flex items-center gap-1.5">
+                <span className="text-[9px] sm:text-[10px] tracking-widest text-slate-400 font-medium uppercase -mt-0.5 whitespace-nowrap flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
                   <span>{t.nav.roleTag}</span>
                 </span>
@@ -227,7 +227,7 @@ export function Navbar({onOpenQuoteModal}: {onOpenQuoteModal: () => void}) {
             {/* Desktop Pill Nav */}
             <nav
               aria-label="Main Navigation"
-              className="hidden lg:flex items-center gap-1 bg-slate-900/60 p-1.5 rounded-full border border-slate-800/80 backdrop-blur-md"
+              className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-slate-900/60 p-1 rounded-full border border-slate-800/80 backdrop-blur-md"
             >
               {navItems.map((item) => {
                 const isActive = location.pathname === item.href;
@@ -235,7 +235,7 @@ export function Navbar({onOpenQuoteModal}: {onOpenQuoteModal: () => void}) {
                   <Link
                     key={item.href}
                     to={item.href}
-                    className={`relative px-3.5 py-1.5 text-xs xl:text-sm font-medium rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                    className={`relative px-2.5 xl:px-3 py-1.5 text-xs xl:text-[13px] font-medium rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 ${
                       isActive ? 'text-white' : 'text-slate-300 hover:text-white hover:bg-slate-800/40'
                     }`}
                   >
@@ -253,7 +253,7 @@ export function Navbar({onOpenQuoteModal}: {onOpenQuoteModal: () => void}) {
             </nav>
 
             {/* Right Actions */}
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
               <div className="hidden md:block">
                 <LanguageSwitcher />
               </div>
@@ -264,17 +264,18 @@ export function Navbar({onOpenQuoteModal}: {onOpenQuoteModal: () => void}) {
                 href={PORTFOLIO_DATA.contact.socials.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden md:inline-flex p-2.5 xl:px-3.5 rounded-full bg-slate-900/80 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/40 text-emerald-400 transition-all duration-200 text-xs items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="hidden md:inline-flex p-2.5 2xl:px-3.5 rounded-full bg-slate-900/80 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/40 text-emerald-400 transition-all duration-200 text-xs items-center gap-1.5 whitespace-nowrap shrink-0"
                 title={t.common.whatsappMe}
+                aria-label="Chat on WhatsApp"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
-                <span className="font-medium hidden xl:inline">WhatsApp</span>
+                <span className="font-medium hidden 2xl:inline">WhatsApp</span>
               </a>
 
               <button
                 type="button"
                 onClick={onOpenQuoteModal}
-                className="hidden md:inline-flex items-center justify-center px-4 xl:px-5 py-2.5 text-xs xl:text-sm font-semibold rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-600/25 transition-all whitespace-nowrap shrink-0"
+                className="hidden md:inline-flex items-center justify-center px-3.5 xl:px-4 py-2 text-xs xl:text-[13px] font-semibold rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-600/25 transition-all whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {t.common.letsTalk}
               </button>
