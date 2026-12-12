@@ -73,8 +73,33 @@ export function Testimonials() {
   const [quote, setQuote] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{type: 'success' | 'error'; text: string} | null>(null);
+  const [isClickPaused, setIsClickPaused] = useState(false);
+  const [activeCardKey, setActiveCardKey] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const marqueeRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!isClickPaused) return;
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (marqueeRef.current && !marqueeRef.current.contains(event.target as Node)) {
+        setIsClickPaused(false);
+        setActiveCardKey(null);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsClickPaused(false);
+        setActiveCardKey(null);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isClickPaused]);
 
   useEffect(() => {
     let active = true;
@@ -277,24 +302,40 @@ export function Testimonials() {
         </div>
 
         {/* Testimonials Marquee Animation Rows */}
-        <div className="space-y-6 overflow-hidden relative py-4 mask-gradient">
+        <div
+          ref={marqueeRef}
+          className={`space-y-6 overflow-hidden relative py-4 mask-gradient marquee-track ${
+            isClickPaused ? 'is-paused' : ''
+          }`}
+        >
           {/* Gradient Edge Masks for Smooth Marquee Fade */}
           <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#060911] to-transparent z-20 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#060911] to-transparent z-20 pointer-events-none" />
 
           {/* Row 1: Sliding Left */}
           <div className="flex overflow-hidden">
-            <motion.div
-              animate={{x: ['0%', '-50%']}}
-              transition={{ease: 'linear', duration: 38, repeat: Infinity}}
-              className="flex gap-6 shrink-0 pr-6"
-            >
+            <div className="flex gap-6 shrink-0 pr-6 animate-marquee-left">
               {[...filtered, ...filtered].map((item, idx) => {
                 const countryCode = getCountryCode(item.country, item.flag);
+                const cardKey = `${item.id}-r1-${idx}`;
+                const isSelected = isClickPaused && activeCardKey === cardKey;
                 return (
                   <div
-                    key={`${item.id}-r1-${idx}`}
-                    className="w-[360px] sm:w-[400px] flex flex-col justify-between p-6 rounded-2xl bg-[#0D1321]/95 text-white border border-slate-800/80 hover:border-blue-500/40 shadow-xl shadow-black/40 shrink-0"
+                    key={cardKey}
+                    onClick={() => {
+                      if (isClickPaused && activeCardKey === cardKey) {
+                        setIsClickPaused(false);
+                        setActiveCardKey(null);
+                      } else {
+                        setIsClickPaused(true);
+                        setActiveCardKey(cardKey);
+                      }
+                    }}
+                    className={`w-[360px] sm:w-[400px] flex flex-col justify-between p-6 rounded-2xl bg-[#0D1321]/95 text-white border shadow-xl shadow-black/40 shrink-0 cursor-pointer transition-colors ${
+                      isSelected
+                        ? 'border-blue-500/70 ring-1 ring-blue-500/40'
+                        : 'border-slate-800/80 hover:border-blue-500/40'
+                    }`}
                   >
                     <div>
                       {/* Top Row: Author/Avatar & Google G Badge */}
@@ -361,22 +402,33 @@ export function Testimonials() {
                   </div>
                 );
               })}
-            </motion.div>
+            </div>
           </div>
 
           {/* Row 2: Sliding Right */}
           <div className="flex overflow-hidden">
-            <motion.div
-              animate={{x: ['-50%', '0%']}}
-              transition={{ease: 'linear', duration: 42, repeat: Infinity}}
-              className="flex gap-6 shrink-0 pr-6"
-            >
+            <div className="flex gap-6 shrink-0 pr-6 animate-marquee-right">
               {[...filtered.slice().reverse(), ...filtered.slice().reverse()].map((item, idx) => {
                 const countryCode = getCountryCode(item.country, item.flag);
+                const cardKey = `${item.id}-r2-${idx}`;
+                const isSelected = isClickPaused && activeCardKey === cardKey;
                 return (
                   <div
-                    key={`${item.id}-r2-${idx}`}
-                    className="w-[360px] sm:w-[400px] flex flex-col justify-between p-6 rounded-2xl bg-[#0D1321]/95 text-white border border-slate-800/80 hover:border-blue-500/40 shadow-xl shadow-black/40 shrink-0"
+                    key={cardKey}
+                    onClick={() => {
+                      if (isClickPaused && activeCardKey === cardKey) {
+                        setIsClickPaused(false);
+                        setActiveCardKey(null);
+                      } else {
+                        setIsClickPaused(true);
+                        setActiveCardKey(cardKey);
+                      }
+                    }}
+                    className={`w-[360px] sm:w-[400px] flex flex-col justify-between p-6 rounded-2xl bg-[#0D1321]/95 text-white border shadow-xl shadow-black/40 shrink-0 cursor-pointer transition-colors ${
+                      isSelected
+                        ? 'border-blue-500/70 ring-1 ring-blue-500/40'
+                        : 'border-slate-800/80 hover:border-blue-500/40'
+                    }`}
                   >
                     <div>
                       {/* Top Row: Author/Avatar & Google G Badge */}
@@ -443,7 +495,7 @@ export function Testimonials() {
                   </div>
                 );
               })}
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>

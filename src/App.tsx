@@ -10,6 +10,7 @@ import {BrowserRouter, Route, Routes, useLocation} from 'react-router-dom';
 import {AmbientEffects} from './components/AmbientEffects';
 import {Footer} from './components/Footer';
 import {Navbar} from './components/Navbar';
+import {PortfolioPreloader} from './components/PortfolioPreloader';
 import {PresentationModal} from './components/PresentationModal';
 import {QuoteModal} from './components/QuoteModal';
 import {LanguageProvider, useLanguage} from './context/LanguageContext';
@@ -46,6 +47,7 @@ function AppShell() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#080B11] text-[#F1F5F9] relative selection:bg-blue-600 selection:text-white flex flex-col overflow-x-hidden">
+        <PortfolioPreloader />
         <ScrollToTopOnRoute />
         <AmbientEffects />
         <Navbar onOpenQuoteModal={() => openQuoteModal()} />
