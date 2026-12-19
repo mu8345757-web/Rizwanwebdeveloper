@@ -32,6 +32,8 @@ const CV_SKILLS = [
   {name: 'Responsive Design', level: 98},
   {name: 'WordPress & Elementor', level: 94},
   {name: 'AI Web Apps & UI/UX', level: 94},
+  {name: 'Python', level: 88},
+  {name: 'App Development', level: 89},
 ];
 
 const CV_LANGUAGES = [
@@ -60,7 +62,7 @@ const CV_FEATURED_PROJECTS = [
     description:
       'Modern herbal & wellness e-commerce platform featuring product catalogs and direct WhatsApp ordering.',
     image: '/assets/aistudio/image_316fed5b.png',
-    link: 'https://karar-m-atab.vercel.app/#/',
+    link: 'https://kararmatab.vercel.app/',
   },
   {
     name: 'Offnex AI Assistant',

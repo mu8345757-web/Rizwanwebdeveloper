@@ -16,6 +16,8 @@ import {
   Presentation,
   Smartphone,
   Sparkles,
+  TabletSmartphone,
+  Terminal,
   TrendingUp,
   Webhook,
 } from 'lucide-react';
@@ -74,6 +76,10 @@ function SkillIcon({name}: {name: string}) {
       return <Figma className={cls} />;
     case 'Clapperboard':
       return <Clapperboard className={cls} />;
+    case 'Terminal':
+      return <Terminal className={cls} />;
+    case 'TabletSmartphone':
+      return <TabletSmartphone className={cls} />;
     default:
       return <Code2 className={cls} />;
   }

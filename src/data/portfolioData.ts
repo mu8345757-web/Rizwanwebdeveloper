@@ -245,6 +245,28 @@ export const PORTFOLIO_DATA = {
       highlight: false,
     },
     {
+      name: 'Python',
+      iconName: 'Terminal',
+      category: 'Tools & AI',
+      level: 88,
+      experience: 'Scripting, Automation & AI Workflows',
+      description:
+        'Writing clean Python scripts for automation, data processing, backend APIs, and AI-powered web workflows.',
+      subSkills: ['Automation Scripts', 'REST APIs', 'Data Handling', 'AI Integration', 'Problem Solving'],
+      highlight: true,
+    },
+    {
+      name: 'App Development',
+      iconName: 'TabletSmartphone',
+      category: 'Frontend & Code',
+      level: 89,
+      experience: 'Mobile Apps, PWAs & Cross-Platform UI',
+      description:
+        'Building fast, responsive mobile and cross-platform web applications including Progressive Web Apps (PWAs) with smooth native-like experiences.',
+      subSkills: ['Mobile-First UI', 'Progressive Web Apps', 'Cross-Platform', 'REST API Integration', 'App Performance'],
+      highlight: true,
+    },
+    {
       name: 'AI Application Development',
       iconName: 'Bot',
       category: 'Tools & AI',
@@ -519,7 +541,7 @@ export const PORTFOLIO_DATA = {
         'Free COD delivery & instant Order on WhatsApp direct integration',
         'Deep emerald green natural wellness aesthetic with full mobile responsiveness',
       ],
-      liveUrl: 'https://karar-m-atab.vercel.app/#/',
+      liveUrl: 'https://kararmatab.vercel.app/',
       githubUrl: '',
       clientName: 'Karar Matab Herbal Store',
       completionTime: '1 Week',
@@ -1229,12 +1251,12 @@ export const PORTFOLIO_DATA = {
     ],
     skillCategories: [
       {
-        category: 'Web Development',
-        items: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'React.js', 'TypeScript', 'Tailwind CSS'],
+        category: 'Web & App Development',
+        items: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'React.js', 'TypeScript', 'Tailwind CSS', 'App Development'],
       },
       {
         category: 'AI & Backend Tools',
-        items: ['Google AI Studio', 'AI Web Apps', 'API Integration', 'Supabase', 'Git & GitHub'],
+        items: ['Python', 'Google AI Studio', 'AI Web Apps', 'API Integration', 'Supabase', 'Git & GitHub'],
       },
       {
         category: 'CMS & Page Builders',
